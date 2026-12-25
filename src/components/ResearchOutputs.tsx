@@ -13,6 +13,9 @@ import {
 } from "lucide-react";
 import { SectionHeader, TelemetryCard } from "./MetricPrimitives";
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const researchUrl = (file: string) => `${BASE_PATH}/research/${file}`;
+
 interface TrajectorySummary {
   label: string;
   radius_m: number;
@@ -107,12 +110,12 @@ export default function ResearchOutputs() {
   const [lightbox, setLightbox] = useState<{ file: string; title: string; caption: string } | null>(null);
 
   useEffect(() => {
-    fetch("/research/odyssey_results.json")
+    fetch(researchUrl("odyssey_results.json"))
       .then((r) => r.json())
       .then((d: ResearchSummary) => setSummary(d))
       .catch(() => {});
 
-    fetch("/research/odyssey_lab.py")
+    fetch(researchUrl("odyssey_lab.py"))
       .then((r) => r.text())
       .then((txt) => setPySource(txt))
       .catch(() => {});
@@ -135,7 +138,7 @@ export default function ResearchOutputs() {
         right={
           <div className="flex flex-wrap items-center gap-1.5">
             <a
-              href="/research/odyssey_lab.py"
+              href={researchUrl("odyssey_lab.py")}
               download
               className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/50 px-3 py-1.5 text-xs font-mono text-cyan-200 hover:bg-cyan-500/30 transition"
             >
@@ -143,7 +146,7 @@ export default function ResearchOutputs() {
               odyssey_lab.py
             </a>
             <a
-              href="/research/odyssey_results.json"
+              href={researchUrl("odyssey_results.json")}
               download
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1.5 text-xs font-mono text-slate-200 hover:border-cyan-400/40 transition"
             >
@@ -151,14 +154,14 @@ export default function ResearchOutputs() {
               JSON
             </a>
             <a
-              href="/research/pareto_front.csv"
+              href={researchUrl("pareto_front.csv")}
               download
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1.5 text-xs font-mono text-slate-200 hover:border-cyan-400/40 transition"
             >
               Pareto CSV
             </a>
             <a
-              href="/research/rk4_drop_trajectory.csv"
+              href={researchUrl("rk4_drop_trajectory.csv")}
               download
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1.5 text-xs font-mono text-slate-200 hover:border-cyan-400/40 transition"
             >
@@ -222,7 +225,7 @@ export default function ResearchOutputs() {
                   <Maximize2 className="w-3.5 h-3.5" />
                 </button>
                 <a
-                  href={`/research/${fig.file}`}
+                  href={researchUrl(fig.file)}
                   download
                   className="p-1 rounded text-slate-400 hover:text-cyan-300 hover:bg-slate-800/80 transition"
                   title="Download high-DPI PNG"
@@ -236,7 +239,7 @@ export default function ResearchOutputs() {
               onClick={() => setLightbox(fig)}
             >
               <img
-                src={`/research/${fig.file}`}
+                src={researchUrl(fig.file)}
                 alt={fig.title}
                 className="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.01]"
               />
@@ -336,7 +339,7 @@ export default function ResearchOutputs() {
               {showCode ? "Hide Source" : "View Full Source"}
             </button>
             <a
-              href="/research/odyssey_lab.py"
+              href={researchUrl("odyssey_lab.py")}
               target="_blank"
               rel="noreferrer"
               className="p-1 text-slate-400 hover:text-cyan-300"
@@ -387,7 +390,7 @@ export default function ResearchOutputs() {
               </button>
             </div>
             <img
-              src={`/research/${lightbox.file}`}
+              src={researchUrl(lightbox.file)}
               alt={lightbox.title}
               className="w-full h-auto block max-h-[78vh] object-contain bg-[#06090f]"
             />
